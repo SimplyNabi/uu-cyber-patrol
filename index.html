@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A playful security awareness simulation about untrusted QR codes.">
+<title>UU | Cyber Patrol</title>
+<style>
+:root{color-scheme:dark;--navy:#061322;--ink:#e0f6ff;--cyan:#47d9fa;--muted:#a3b8c8;--red:#ff6677}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 49%,#103650 0%,#091c30 42%,#04101c 80%);color:var(--ink);display:flex;justify-content:center;align-items:center;padding:clamp(16px,4vw,36px);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(49,191,229,.045) 1px,transparent 1px),linear-gradient(rgba(49,191,229,.045) 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
+main{width:min(100%,1080px);position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;gap:12px}
+.brand{font-weight:850;font-size:1.04rem;letter-spacing:.13em;color:var(--cyan)}
+.flag{font-size:.77rem;letter-spacing:.06em;text-transform:uppercase;font-weight:650;color:var(--muted);text-align:right}
+.panel{position:relative;overflow:hidden;border:1px solid #2e6680;border-radius:26px;background:linear-gradient(135deg,#102c43e0,#081c2e90 70%);box-shadow:0 24px 80px #0005,0 0 50px #35ccff0e}
+.alert{padding:18px 22px;display:flex;align-items:center;justify-content:center;gap:11px;background:linear-gradient(90deg,#ff4b6a1a,#ff4b6a30,#ff4b6a1a);border-bottom:1px solid #ff66776b;color:#ff8795;text-align:center;letter-spacing:.08em;font-weight:800;font-size:clamp(.85rem,2.4vw,1.05rem)}
+.alert svg{width:24px;flex-shrink:0}
+.progress{position:absolute;height:3px;left:0;top:0;width:100%;background:#ff6677;transform-origin:left;animation:scan 1.35s ease-out both}
+@keyframes scan{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.content{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);align-items:center;gap:8px;padding:clamp(20px,4vw,40px);padding-bottom:0}
+.hero{position:relative;display:grid;place-items:center;align-self:stretch;min-height:300px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:12% 2% 12%;border-radius:50%;background:radial-gradient(circle,#2bd5f540,transparent 68%);filter:blur(8px);z-index:-1}
+.hero:after{content:"";position:absolute;width:68%;aspect-ratio:1;border:1px solid #50dafa50;border-radius:50%;box-shadow:0 0 0 14px #4bd7fa0c,0 0 0 36px #4bd7fa08;z-index:-1}
+.hero picture{display:flex;align-items:center;justify-content:center;height:min(52vh,500px);width:100%}.hero img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 10px 24px #010a16aa)}
+.speech{padding:clamp(20px,4vw,38px);background:#dff7ff;color:#092237;border-radius:25px;position:relative;box-shadow:0 12px 40px #00121e6b;margin:10px 0 30px}
+.speech:before{content:"";position:absolute;left:-12px;top:40%;border-top:17px solid transparent;border-bottom:17px solid transparent;border-right:16px solid #dff7ff}
+h1{font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.03;letter-spacing:-.05em;margin:0 0 16px;font-weight:870}
+.quote{font-size:clamp(1.05rem,2.35vw,1.35rem);line-height:1.45;margin:0 0 13px}
+.punch{font-weight:830;color:#006987;font-size:clamp(1.06rem,2.6vw,1.45rem);margin:0}
+.lesson{padding:18px clamp(20px,4vw,38px) 25px;display:flex;gap:14px;align-items:center;border-top:1px solid #3acff42c;background:#0719298c}
+.lesson strong{color:var(--cyan);white-space:nowrap;font-size:.95rem}
+.lesson p{line-height:1.5;margin:0;color:#dce7ef;font-size:.97rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;line-height:1.45;margin:19px 0 0}
+@media(max-width:650px){body{align-items:flex-start;padding:14px}main{max-width:460px}.content{display:flex;flex-direction:column;gap:0;padding:16px 16px 0}.hero{max-width:100%;min-height:0;height:32vh;min-height:185px;max-height:300px;flex-shrink:0}.hero picture{height:100%;width:100%}.hero img{height:100%;width:100%;object-fit:contain}.hero:after{width:60%;max-height:220px}.speech{margin:5px 0 20px;width:100%;padding:20px;text-align:center}.speech:before{top:-13px;left:calc(50% - 13px);border:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:15px solid #dff7ff}.lesson{flex-direction:column;text-align:center;gap:5px;padding:14px 18px 18px}.alert{padding:13px 10px}.top{margin-bottom:10px}.flag{font-size:.68rem}footer{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){.progress{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">UU · CYBER PATROL</div><div class="flag">Security awareness simulation</div></header>
+<section class="panel" aria-labelledby="titre">
+<div class="progress"></div>
+<div class="alert"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v4m0 4h.01"/></svg>ALERT: UNVERIFIED QR CODE DETECTED</div>
+<div class="content">
+<div class="hero"><picture><source media="(prefers-reduced-motion: reduce)" srcset="uu.png"><img src="uu-idle.gif" alt="UU, an unimpressed cheetah cybersecurity auditor sitting on a server rack, with a PDA at his hip."></picture></div>
+<div class="speech">
+<h1 id="titre">Zero Trust?<br>Bold strategy.</h1>
+<p class="quote">Unverified QR code. Unknown destination. And you opened it anyway.</p>
+<p class="punch">Your security awareness training would like a word.</p>
+</div>
+</div>
+<div class="lesson"><strong>UU’s security tip</strong><p>Verify the QR code’s source and inspect the destination URL before opening it. Never enter credentials on an untrusted page.</p></div>
+</section>
+<footer>Relax. This is a security awareness simulation.<br>No malware, automatic downloads or forms.</footer>
+</main>
+</body>
+</html>
